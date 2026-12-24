@@ -1,16 +1,162 @@
 ---
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="Yong-Tsun Tu's portfolio in software engineering and applied AI." />
+    <title>Yong-Tsun Tu | Software Engineering &amp; Applied AI</title>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <h1>Yong-Tsun Tu</h1>
+        <p class="role">Software Engineer · Applied AI</p>
+        <p class="summary">
+          I’m a software engineer with nearly four years of experience building backend systems,
+          data pipelines, and ML inference workflows. I build AI applications that connect to
+          existing systems, investigate operational issues, and show the evidence behind their answers.
+        </p>
+      </header>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Backend &amp; Data</dt>
+            <dd>Python, PostgreSQL, Kafka, Redis, Docker, CI/CD</dd>
+          </div>
+          <div>
+            <dt>Applied AI</dt>
+            <dd>Tool calling, retrieval-augmented generation (RAG), hybrid search, LLM evaluation, ML inference</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Featured Projects</h2>
+        <div class="projects">
+          <article>
+            <h3>Operational Incident Investigation Agent</h3>
+            <p class="project-type">Independent project</p>
+            <p>
+              Built a tool-calling agent that investigates CNC alarms across alarm history,
+              work orders, maintenance plans, and tool-change records. It ranks plausible
+              causes and cites the records behind each hypothesis.
+            </p>
+            <p>
+              Evaluated the workflow on 22 synthetic cases and added a completeness check
+              after some longer investigations returned truncated answers.
+            </p>
+          </article>
+
+          <article>
+            <h3>Predictive Maintenance for Tooling</h3>
+            <p class="project-type">Work project</p>
+            <p>
+              Helped deploy an LSTM workflow to estimate the remaining useful life of molds
+              that could fail before their scheduled replacement.
+            </p>
+            <p>
+              My work covered data preparation, model inference, and deployment into the
+              existing maintenance workflow.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f8f7f3;
+    color: #1c2928;
+    font-family: system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  main {
+    width: min(58rem, 100% - 2rem);
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 8vw, 6rem);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 8vw, 5rem);
+    letter-spacing: -0.055em;
+  }
+
+  .role {
+    margin: 0.5rem 0 1rem;
+    color: #135c52;
+    font-weight: 650;
+  }
+
+  .summary {
+    max-width: 62ch;
+  }
+
+  section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d8dfda;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+  }
+
+  .skills {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem;
+  }
+
+  article {
+    padding: 1.25rem;
+    border: 1px solid #d8dfda;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  article h3,
+  article p:last-child {
+    margin: 0;
+  }
+
+  .project-type {
+    margin-top: 0.35rem;
+    color: #48615d;
+    font-size: 0.9rem;
+  }
+</style>
